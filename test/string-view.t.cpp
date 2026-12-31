@@ -1171,6 +1171,24 @@ CASE ( "operator<<: Allows printing a string_view to an output stream" )
 #endif
 }
 
+CASE ( "operator<<: Pads before the string_view unless adjustfield is left" )
+{
+#if ! nssv_CONFIG_NO_STREAM_INSERTION
+    string_view sv( "hello" );
+
+    std::ostringstream internal;
+    internal << std::internal << std::setfill('.') << std::setw(10) << sv;
+    EXPECT( internal.str() == ".....hello" );
+
+    std::ostringstream unset;
+    unset.setf( std::ios_base::fmtflags(0), std::ios_base::adjustfield );
+    unset << std::setfill('.') << std::setw(10) << sv;
+    EXPECT( unset.str() == ".....hello" );
+#else
+    EXPECT( !!"standard streams are not available (nssv_CONFIG_NO_STREAM_INSERTION is defined)" );
+#endif
+}
+
 // 24.4.5 Hash support (C++11):
 
 CASE ( "std::hash<>: Hash value of string_view equals hash value of corresponding string object" )

@@ -1458,7 +1458,7 @@ Stream & write_to_stream( Stream & os, View const & sv )
 
     // Whether, and how, to pad:
     const bool      pad = ( length < os.width() );
-    const bool left_pad = pad && ( os.flags() & std::ios_base::adjustfield ) == std::ios_base::right;
+    const bool left_pad = pad && ( os.flags() & std::ios_base::adjustfield ) != std::ios_base::left;
 
     if ( left_pad )
         write_padding( os, os.width() - length );
